@@ -17,6 +17,10 @@ func main() {
 		if command[:len(command)-1] == "exit" {
 			os.Exit(0)
 		}
+		if command[0:4] == "echo" {
+			fmt.Fprintln(os.Stdout,command[5:len(command)-1] )
+			continue
+		} 
 		fmt.Println(command[:len(command)-1] + ": command not found")
 	}
 }
