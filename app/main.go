@@ -59,11 +59,8 @@ func main() {
 		}
 		if len(command) > 4 && cmd == "echo" {
 			out := parseInput(trimmedCommand)
-			ans:=""
-			for _, r := range out[1:] {
-				ans+= r 
-			}
-			fmt.Fprintln(os.Stdout, ans)
+			op := strings.Join(out, " ")
+			fmt.Fprintln(os.Stdout, op)
 			continue
 		}
 		if cmd == "pwd" {
