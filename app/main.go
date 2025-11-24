@@ -13,16 +13,23 @@ func parseInput(input string) []string {
     var currentArg strings.Builder
     
     inSingleQuotes := false
+	inDoubleQuotes := false
     argStarted := false 
 
     for _, r := range input {
-        if r == '\'' {
+        if r == '\'' && !inDoubleQuotes{
             inSingleQuotes = !inSingleQuotes
             argStarted = true
             continue
         }
 
-        if r == ' ' && !inSingleQuotes {
+		if r=='"' {
+			inDoubleQuotes =!inDoubleQuotes
+			inSingleQuotes = false
+			argStarted = true
+			continue
+		}
+        if r == ' ' && (!inSingleQuotes || !inDoubleQuotes) {
             if argStarted {
                 args = append(args, currentArg.String())
                 currentArg.Reset()
