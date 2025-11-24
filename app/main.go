@@ -47,9 +47,9 @@ func main() {
 			}
 			continue
 		} 
-		path, err := exec.LookPath(args[0])
+		_, err = exec.LookPath(cmd)
 		if err == nil{
-			c := exec.Command(path,args...)
+			c := exec.Command(cmd,args...)
 			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			c.Stdout = os.Stdout
