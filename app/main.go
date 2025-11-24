@@ -35,6 +35,15 @@ func main() {
 			}
 			continue
 		}
+		if len(command) > 2 && cmd == "cd" {
+			_, err =os.Stat(args[0])
+			if err ==nil {
+				os.Chdir(args[0])
+			} else {
+				fmt.Println("cd: "+args[0]+ ": No such file or directory")
+			}
+			continue
+		}
 		if len(command) > 4 && cmd == "type" {
 			found := false
 			for _, cmd := range commands {
