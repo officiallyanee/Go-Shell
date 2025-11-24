@@ -8,6 +8,39 @@ import (
 	"strings"
 )
 
+func parseInput(input string) []string {
+    var args []string
+    var currentArg strings.Builder
+    
+    inSingleQuotes := false
+    argStarted := false 
+
+    for _, r := range input {
+        if r == '\'' {
+            inSingleQuotes = !inSingleQuotes
+            argStarted = true
+            continue
+        }
+
+        if r == ' ' && !inSingleQuotes {
+            if argStarted {
+                args = append(args, currentArg.String())
+                currentArg.Reset()
+                argStarted = false
+            }
+            continue
+        }
+        currentArg.WriteRune(r)
+        argStarted = true
+    }
+
+    if argStarted {
+        args = append(args, currentArg.String())
+    }
+
+    return args
+}
+
 func main() {
 	for {
 		fmt.Fprint(os.Stdout, "$ ")
@@ -25,7 +58,12 @@ func main() {
 			os.Exit(0)
 		}
 		if len(command) > 4 && cmd == "echo" {
-			fmt.Fprintln(os.Stdout, command[5:len(command)-1])
+			out := parseInput(trimmedCommand)
+			ans:=""
+			for _, r := range out[1:] {
+				ans+= r 
+			}
+			fmt.Fprintln(os.Stdout, ans)
 			continue
 		}
 		if cmd == "pwd" {
