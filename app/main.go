@@ -46,9 +46,9 @@ func main() {
 		fmt.Fprint(os.Stdout, "$ ")
 		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
 		trimmedCommand := strings.TrimSpace(command)
-		parts := strings.Split(trimmedCommand, " ")
-		cmd := parts[0]
-		args := parts[1:]
+		arg := parseInput(trimmedCommand)
+		cmd := arg[0]
+		args := arg[1:]
 		commands := []string{"exit", "echo", "type","pwd"}
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading input:", err)
@@ -58,8 +58,7 @@ func main() {
 			os.Exit(0)
 		}
 		if len(command) > 4 && cmd == "echo" {
-			out := parseInput(trimmedCommand)
-			op := strings.Join(out[1:], " ")
+			op := strings.Join(args, " ")
 			fmt.Fprintln(os.Stdout, op)
 			continue
 		}
