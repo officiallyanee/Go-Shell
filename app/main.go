@@ -25,11 +25,10 @@ func parseInput(input string) []string {
 
 		if r=='"' {
 			inDoubleQuotes =!inDoubleQuotes
-			inSingleQuotes = false
 			argStarted = true
 			continue
 		}
-        if r == ' ' && (!inSingleQuotes || !inDoubleQuotes) {
+        if r == ' ' && ((inSingleQuotes && inDoubleQuotes)) {
             if argStarted {
                 args = append(args, currentArg.String())
                 currentArg.Reset()
