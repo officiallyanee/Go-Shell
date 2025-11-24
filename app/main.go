@@ -16,7 +16,7 @@ func main() {
 		parts := strings.Split(trimmedCommand, " ")
 		cmd := parts[0]
 		args := parts[1:]
-		commands := []string{"exit", "echo", "type"}
+		commands := []string{"exit", "echo", "type","pwd"}
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading input:", err)
 			os.Exit(1)
@@ -26,6 +26,13 @@ func main() {
 		}
 		if len(command) > 4 && cmd == "echo" {
 			fmt.Fprintln(os.Stdout, command[5:len(command)-1])
+			continue
+		}
+		if cmd == "pwd" {
+			path, err:=os.Getwd()
+			if err == nil {
+				fmt.Println(path)
+			}
 			continue
 		}
 		if len(command) > 4 && cmd == "type" {
