@@ -32,7 +32,7 @@ func main() {
 				}
 			}
 			if len(command)>5 && !found {
-				fmt.Println(command[5:len(command)-1] + ": command not found")
+				fmt.Println(command[5:len(command)-1] + ": not found")
 			} 
 			continue
 		}  
