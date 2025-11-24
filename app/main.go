@@ -5,12 +5,17 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 )
 
 func main() {
 	for {
 		fmt.Fprint(os.Stdout, "$ ")
 		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		trimmedCommand := strings.TrimSpace(command)
+		parts := strings.Split(trimmedCommand, " ")
+		cmd := parts[0]
+		args := parts[1:]
 		commands := []string{"exit", "echo", "type"}
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Error reading input:", err)
@@ -19,11 +24,11 @@ func main() {
 		if command[:len(command)-1] == "exit" {
 			os.Exit(0)
 		}
-		if len(command) > 4 && command[0:4] == "echo" {
+		if len(command) > 4 && cmd == "echo" {
 			fmt.Fprintln(os.Stdout, command[5:len(command)-1])
 			continue
 		}
-		if len(command) > 4 && command[0:4] == "type" {
+		if len(command) > 4 && cmd == "type" {
 			found := false
 			for _, cmd := range commands {
 				if len(command) > 5 && command[5:len(command)-1] == cmd {
@@ -40,6 +45,18 @@ func main() {
 				}
 				fmt.Println(command[5:len(command)-1]+" is "+ path)
 			}
+			continue
+		} 
+		path, err := exec.LookPath(args[0])
+		if err == nil{
+			c := exec.Command(path,args...)
+			c.Stderr = os.Stderr
+			c.Stdin = os.Stdin
+			c.Stdout = os.Stdout
+			err := c.Run()
+			if err != nil {
+				fmt.Println(cmd+ ": command not found")
+			} 
 			continue
 		}
 		fmt.Println(command[:len(command)-1] + ": command not found")
