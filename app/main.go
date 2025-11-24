@@ -36,6 +36,10 @@ func main() {
 			continue
 		}
 		if len(command) > 2 && cmd == "cd" {
+			if args[0] =="~"{
+				home, _ := os.UserHomeDir()
+				os.Chdir(home)
+			}
 			_, err =os.Stat(args[0])
 			if err ==nil {
 				os.Chdir(args[0])
