@@ -59,7 +59,7 @@ func main() {
 		}
 		if len(command) > 4 && cmd == "echo" {
 			out := parseInput(trimmedCommand)
-			op := strings.Join(out, " ")
+			op := strings.Join(out[1:], " ")
 			fmt.Fprintln(os.Stdout, op)
 			continue
 		}
