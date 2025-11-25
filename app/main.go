@@ -26,12 +26,10 @@ func parseInput(input string) []string {
 		
 		if afterBackSlash {
 			afterBackSlash = false
-			if r== '\\'{
+			if r != ' '{
 				currentArg.WriteRune(r)
+				args = append(args, currentArg.String())
 			} else{
-				if currentArg.String()!=" "{
-					args = append(args, currentArg.String())
-				}
 				currentArg.Reset()
 				argStarted = false
 			}
