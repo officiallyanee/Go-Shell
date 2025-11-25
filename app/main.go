@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func parseInput(input string) []string {
+func parseInput(input string) ([]string, bool, string) {
     var args []string
     var currentArg strings.Builder
     
@@ -16,8 +16,10 @@ func parseInput(input string) []string {
 	inDoubleQuotes := false
 	afterBackSlash := false
     argStarted := false 
+	isRedirected :=false
+	path:=""
 
-    for _, r := range input {
+    for i, r := range input {
 
 		if afterBackSlash {
 			afterBackSlash = false
@@ -47,6 +49,12 @@ func parseInput(input string) []string {
 			afterBackSlash = true
 			continue
 		}
+		
+		if currentArg.String() ==">" || currentArg.String() =="1>" {
+			isRedirected =true
+			path = input[i+1:]
+			break
+		}
 
         if r == ' ' &&!inSingleQuotes && !inDoubleQuotes{
             if argStarted {
@@ -56,6 +64,7 @@ func parseInput(input string) []string {
             }
             continue
         }
+
         currentArg.WriteRune(r)
         argStarted = true
     }
@@ -64,7 +73,7 @@ func parseInput(input string) []string {
         args = append(args, currentArg.String())
     }
 
-    return args
+    return args, isRedirected, path
 }
 
 func main() {
@@ -72,7 +81,7 @@ func main() {
 		fmt.Fprint(os.Stdout, "$ ")
 		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
 		trimmedCommand := strings.TrimSpace(command)
-		arg := parseInput(trimmedCommand)
+		arg, isRedirected, path:= parseInput(trimmedCommand)
 		cmd := arg[0]
 		args := arg[1:]
 		commands := []string{"exit", "echo", "type","pwd"}
@@ -133,7 +142,16 @@ func main() {
 			c := exec.Command(cmd,args...)
 			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
-			c.Stdout = os.Stdout
+			if isRedirected {
+				out , err := c.Output()
+				if (err!=nil){
+					os.WriteFile(path, []byte(err.Error()),0644)
+				} else{
+					os.WriteFile(path, []byte(out),0644)
+				}
+			} else {
+				c.Stdout = os.Stdout
+			}
 			err := c.Run()
 			if err != nil {
 				fmt.Println(cmd+ ": command not found")
