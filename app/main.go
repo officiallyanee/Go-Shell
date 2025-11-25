@@ -21,6 +21,10 @@ func parseInput(input string) []string {
 
 		if afterBackSlash {
 			afterBackSlash = false
+			if inDoubleQuotes && (r=='"' || r =='\\'){
+				currentArg.WriteRune(r)
+				continue
+			}
 			currentArg.WriteRune(r)
 			argStarted = true
 			continue
@@ -38,7 +42,7 @@ func parseInput(input string) []string {
 			continue
 		}
 
-		if r == '\\' &&!inSingleQuotes && !inDoubleQuotes{
+		if r == '\\' &&!inSingleQuotes {
 			afterBackSlash = true
 			continue
 		}
