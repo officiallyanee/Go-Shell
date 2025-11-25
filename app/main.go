@@ -143,12 +143,14 @@ func main() {
 			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			if isRedirected {
-				out , err := c.Output()
-				if (err!=nil){
-					os.WriteFile(path, []byte(err.Error()),0644)
-				} else{
-					os.WriteFile(path, []byte(out),0644)
-				}
+				outfile, err := os.Create(path)
+                if err != nil {
+                    fmt.Println("Error opening file:", err)
+                    continue
+                }
+                defer outfile.Close() 
+                
+                c.Stdout = outfile
 			} else {
 				c.Stdout = os.Stdout
 			}
