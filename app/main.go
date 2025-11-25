@@ -29,7 +29,7 @@ func parseInput(input string) []string {
 			if r== '\\'{
 				currentArg.WriteRune(r)
 			} else{
-				if len(currentArg.String())>0{
+				if currentArg.String()!=" "{
 					args = append(args, currentArg.String())
 				}
 				currentArg.Reset()
