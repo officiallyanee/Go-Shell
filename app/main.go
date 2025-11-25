@@ -18,21 +18,23 @@ func parseInput(input string) []string {
     argStarted := false 
 
     for _, r := range input {
+
+		if afterBackSlash {
+			afterBackSlash = false
+			currentArg.WriteRune(r)
+			argStarted = true
+			continue
+		}
+
         if r == '\'' && !inDoubleQuotes{
             inSingleQuotes = !inSingleQuotes
             argStarted = true
             continue
         }
-		
-		if afterBackSlash {
-			afterBackSlash = false
-			if r != ' '{
-				currentArg.WriteRune(r)
-				args = append(args, currentArg.String())
-			} else{
-				currentArg.Reset()
-				argStarted = false
-			}
+
+		if r=='"' {
+			inDoubleQuotes =!inDoubleQuotes
+			argStarted = true
 			continue
 		}
 
@@ -41,11 +43,6 @@ func parseInput(input string) []string {
 			continue
 		}
 
-		if r=='"' {
-			inDoubleQuotes =!inDoubleQuotes
-			argStarted = true
-			continue
-		}
         if r == ' ' &&!inSingleQuotes && !inDoubleQuotes{
             if argStarted {
                 args = append(args, currentArg.String())
