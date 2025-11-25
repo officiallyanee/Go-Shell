@@ -94,7 +94,13 @@ func main() {
 		}
 		if len(command) > 4 && cmd == "echo" {
 			op := strings.Join(args, " ")
-			fmt.Fprintln(os.Stdout, op)
+			if isRedirected{
+				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+				defer file.Close() 
+				_, _ = file.WriteString(op); 
+			} else{
+				fmt.Fprintln(os.Stdout, op)
+			}
 			continue
 		}
 		if cmd == "pwd" {
