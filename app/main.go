@@ -32,7 +32,7 @@ func parseInput(input string) []string {
             continue
         }
 
-		if r=='"' {
+		if r=='"' && !inSingleQuotes{
 			inDoubleQuotes =!inDoubleQuotes
 			argStarted = true
 			continue
