@@ -160,10 +160,7 @@ func main() {
 			} else {
 				c.Stdout = os.Stdout
 			}
-			err := c.Run()
-			if err != nil {
-				fmt.Println(cmd+ ": command not found")
-			} 
+			_ = c.Run()
 			continue
 		}
 		fmt.Println(command[:len(command)-1] + ": command not found")
