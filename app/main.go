@@ -97,7 +97,7 @@ func main() {
 			if isRedirected{
 				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 				defer file.Close() 
-				_, _ = file.WriteString(op); 
+				_, _ = file.WriteString(op + "\n"); 
 			} else{
 				fmt.Fprintln(os.Stdout, op)
 			}
