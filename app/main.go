@@ -297,8 +297,6 @@ func main() {
                 if err == nil {
                     stdoutFile = outfile
                     c.Stdout = outfile
-				} else{
-					fmt.Print(err)
 				}
 			} else {
 				c.Stdout = os.Stdout
