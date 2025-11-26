@@ -165,23 +165,15 @@ func parseInput(input string) ([]string, bool,bool, string) {
 
 func main() {
 	for {
-		fmt.Fprint(os.Stdout, "$ ")
-		var input string
-		trimmedCommand := strings.TrimSpace(input)
-		if trimmedCommand == "" { continue }
-		arg, isRedirected ,isErrRedirected, path:= parseInput(trimmedCommand)
-		if len(arg) == 0 { continue }
-		cmd := arg[0]
-		args := arg[1:]
-		commands := []string{"exit", "echo", "type","pwd"}
 
+		inputComplete := false
+		commands := []string{"exit", "echo", "type","pwd"}
 		autoCompleteTree :=InitTrie()
 		for _, cmd := range commands {
 			autoCompleteTree.Insert(cmd)
 		}
-
-		inputComplete := false
-
+		fmt.Fprint(os.Stdout, "$ ")
+		var input string
         err := keyboard.Listen(func(key keys.Key) (stop bool, err error) {
             switch key.Code {
             case keys.CtrlC, keys.CtrlD:
@@ -224,8 +216,15 @@ func main() {
         if !inputComplete {
             continue
         }
+		trimmedCommand := strings.TrimSpace(input)
+		if trimmedCommand == "" { continue }
+		arg, isRedirected ,isErrRedirected, path:= parseInput(trimmedCommand)
+		if len(arg) == 0 { continue }
+		cmd := arg[0]
+		args := arg[1:]
 
-		if input[:len(input)-1] == "exit" {
+
+		if input == "exit" {
 			os.Exit(0)
 		}
 		if len(input) > 4 && cmd == "echo" {
