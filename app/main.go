@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
 	"os/exec"
@@ -168,8 +167,7 @@ func main() {
 	for {
 		fmt.Fprint(os.Stdout, "$ ")
 		var input string
-		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
-		trimmedCommand := strings.TrimSpace(command)
+		trimmedCommand := strings.TrimSpace(input)
 		if trimmedCommand == "" { continue }
 		arg, isRedirected ,isErrRedirected, path:= parseInput(trimmedCommand)
 		if len(arg) == 0 { continue }
@@ -224,14 +222,10 @@ func main() {
             continue
         }
 
-		if err != nil {
-			fmt.Fprintln(os.Stderr, "Error reading input:", err)
-			os.Exit(1)
-		}
-		if command[:len(command)-1] == "exit" {
+		if input[:len(input)-1] == "exit" {
 			os.Exit(0)
 		}
-		if len(command) > 4 && cmd == "echo" {
+		if len(input) > 4 && cmd == "echo" {
 			op := strings.Join(args, " ")
 			if isRedirected{
 				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
@@ -253,13 +247,13 @@ func main() {
 			}
 			continue
 		}
-		if len(command) > 2 && cmd == "cd" {
+		if len(input) > 2 && cmd == "cd" {
 			if args[0] ==`~`{
 				home, _ := os.UserHomeDir()
 				os.Chdir(home)
 				continue
 			}
-			_, err =os.Stat(args[0])
+			_, err :=os.Stat(args[0])
 			if err ==nil {
 				os.Chdir(args[0])
 			} else {
@@ -267,26 +261,26 @@ func main() {
 			}
 			continue
 		}
-		if len(command) > 4 && cmd == "type" {
+		if len(input) > 4 && cmd == "type" {
 			found := false
 			for _, cmd := range commands {
-				if len(command) > 5 && command[5:len(command)-1] == cmd {
+				if len(input) > 5 && input[5:len(input)-1] == cmd {
 					fmt.Fprintln(os.Stdout, cmd+" is a shell builtin")
 					found = true
 					break
 				}
 			}
-			if len(command) > 5 && !found {
-				path, err := exec.LookPath(command[5:len(command)-1])
+			if len(input) > 5 && !found {
+				path, err := exec.LookPath(input[5:len(input)-1])
 				if err != nil {
-					fmt.Println(command[5:len(command)-1] + ": not found")
+					fmt.Println(input[5:len(input)-1] + ": not found")
 					continue
 				}
-				fmt.Println(command[5:len(command)-1]+" is "+ path)
+				fmt.Println(input[5:len(input)-1]+" is "+ path)
 			}
 			continue
 		} 
-		_, err = exec.LookPath(cmd)
+		_, err := exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
 			c.Stderr = os.Stderr
@@ -308,6 +302,6 @@ func main() {
 			_ = c.Run()
 			continue
 		}
-		fmt.Println(command[:len(command)-1] + ": command not found")
+		fmt.Println(input[:len(input)-1] + ": input not found")
 	}
 }
