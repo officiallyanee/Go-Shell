@@ -286,7 +286,7 @@ func main() {
 		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
-			c.Stderr = os.Stderr
+			c.Stderr = os.Stdout
 			c.Stdin = os.Stdin
 			if isRedirected {
 				outfile, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
