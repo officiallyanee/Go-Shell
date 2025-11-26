@@ -240,8 +240,10 @@ func main() {
 				}
 			}
 			if isErrRedirected{
-				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-				defer file.Close()  
+				file, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+				if err == nil {
+					file.Close() 
+				} 
 			} 
 			continue
 		}
@@ -299,7 +301,7 @@ func main() {
                     c.Stdout = outfile
 				}
 			} else {
-				c.Stdout = os.Stdout
+				c.Stdout = os.Stdout 
 			}
 			if isErrRedirected {
 				f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
