@@ -235,10 +235,9 @@ func main() {
 				if err == nil {
                     file.WriteString(op + "\n")
                     file.Close() 
-                }
-			} else{
+                } else{
 				fmt.Fprintln(os.Stdout, op)
-			}
+			}}
 			if isErrRedirected{
 				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 				defer file.Close()  
