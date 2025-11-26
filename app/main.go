@@ -53,13 +53,13 @@ func parseInput(input string) ([]string, bool,bool, string) {
 
 		if currentArg.String() =="2>" || currentArg.String() =="2>>"{
 			isErrRedirected =true
-			path = input[i+1:]
+			path = strings.TrimSpace(input[i+1:])
 			break
 		}
 
 		if currentArg.String() ==">" || currentArg.String() =="1>" ||currentArg.String() ==">>" || currentArg.String() =="1>>"{
 			isRedirected =true
-			path = input[i+1:]
+			path = strings.TrimSpace(input[i+1:])
 			break
 		}
 
