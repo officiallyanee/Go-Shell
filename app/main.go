@@ -146,7 +146,6 @@ func main() {
 		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
-			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			if isRedirected {
 				outfile, err := os.Create(path)
@@ -155,10 +154,11 @@ func main() {
                     continue
                 }
                 defer outfile.Close() 
-                
+                c.Stderr = outfile
                 c.Stdout = outfile
 			} else {
 				c.Stdout = os.Stdout
+				c.Stderr = os.Stderr
 			}
 			_ = c.Run()
 			continue
