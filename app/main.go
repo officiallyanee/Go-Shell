@@ -182,7 +182,7 @@ func main() {
 
 		inputComplete := false
 
-        _ = keyboard.Listen(func(key keys.Key) (stop bool, err error) {
+        err := keyboard.Listen(func(key keys.Key) (stop bool, err error) {
             switch key.Code {
             case keys.CtrlC, keys.CtrlD:
                 os.Exit(0) 
@@ -217,6 +217,9 @@ func main() {
             }
             return false, nil
         })
+		if err != nil {
+            os.Exit(0) 
+        }
 
         if !inputComplete {
             continue
@@ -280,7 +283,7 @@ func main() {
 			}
 			continue
 		} 
-		_, err := exec.LookPath(cmd)
+		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
 			c.Stderr = os.Stderr
