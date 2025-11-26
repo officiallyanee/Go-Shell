@@ -231,9 +231,11 @@ func main() {
 		if len(input) > 4 && cmd == "echo" {
 			op := strings.Join(args, " ")
 			if isRedirected{
-				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-				defer file.Close() 
-				_, _ = file.WriteString(op + "\n"); 
+				file, err:= os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+				if err == nil {
+                    file.WriteString(op + "\n")
+                    file.Close() 
+                }
 			} else{
 				fmt.Fprintln(os.Stdout, op)
 			}
@@ -289,9 +291,10 @@ func main() {
 			c.Stderr = os.Stdout
 			c.Stdin = os.Stdin
 			if isRedirected {
-				outfile, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-                defer outfile.Close() 
-                c.Stdout = outfile
+				outfile, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+                if err == nil {
+                    stdoutFile = outfile
+                    c.Stdout = outfile
 			} else {
 				c.Stdout = os.Stdout
 			}
@@ -303,6 +306,12 @@ func main() {
 				c.Stderr = os.Stdout
 			}
 			_ = c.Run()
+			if stdoutFile != nil {
+                stdoutFile.Close()
+            }
+            if stderrFile != nil {
+                stderrFile.Close()
+            }
 			continue
 		}
 		fmt.Println(input + ": input not found")
