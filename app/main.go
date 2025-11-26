@@ -290,11 +290,14 @@ func main() {
 			c := exec.Command(cmd,args...)
 			c.Stderr = os.Stdout
 			c.Stdin = os.Stdin
+			var stdoutFile *os.File
+            var stderrFile *os.File
 			if isRedirected {
 				outfile, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
                 if err == nil {
                     stdoutFile = outfile
                     c.Stdout = outfile
+				}
 			} else {
 				c.Stdout = os.Stdout
 			}
