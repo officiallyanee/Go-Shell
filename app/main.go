@@ -155,14 +155,15 @@ func parseInput(input string) ([]string, bool,bool, string) {
     return args, isRedirected, isErrRedirected, path
 }
 
+
 func main() {
+	commands := []string{"exit", "echo", "type","pwd"}
+	autoCompleteTree :=InitTrie()
+	for _, cmd := range commands {
+		autoCompleteTree.Insert(cmd)
+	}
 	for {
 		inputComplete := false
-		commands := []string{"exit", "echo", "type","pwd"}
-		autoCompleteTree :=InitTrie()
-		for _, cmd := range commands {
-			autoCompleteTree.Insert(cmd)
-		}
 		fmt.Fprint(os.Stdout, "$ ")
 		var input string
         err := keyboard.Listen(func(key keys.Key) (stop bool, err error) {
@@ -299,6 +300,6 @@ func main() {
 			_ = c.Run()
 			continue
 		}
-		fmt.Println(input[:len(input)-1] + ": input not found")
+		fmt.Println(input + ": input not found")
 	}
 }
