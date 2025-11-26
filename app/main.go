@@ -51,7 +51,7 @@ func parseInput(input string) ([]string, bool,bool, string) {
 			continue
 		}
 
-		if currentArg.String() =="2>" {
+		if currentArg.String() =="2>" || currentArg.String() =="2>>"{
 			isErrRedirected =true
 			path = input[i+1:]
 			break
@@ -160,22 +160,14 @@ func main() {
 			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			if isRedirected {
-				outfile, err := os.Create(path)
-                if err != nil {
-                    fmt.Println("Error opening file:", err)
-                    continue
-                }
+				outfile, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
                 defer outfile.Close() 
                 c.Stdout = outfile
 			} else {
 				c.Stdout = os.Stdout
 			}
 			if isErrRedirected {
-				outfile, err := os.Create(path)
-                if err != nil {
-                    fmt.Println("Error opening file:", err)
-                    continue
-                }
+				outfile, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
                 defer outfile.Close() 
                 c.Stderr = outfile
 			} else {
