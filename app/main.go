@@ -129,7 +129,13 @@ func parseInput(input string) ([]string, bool,bool, string) {
 			break
 		}
 
-		if currentArg.String() ==">" || currentArg.String() =="1>" ||currentArg.String() ==">>" || currentArg.String() =="1>>"{
+		if currentArg.String() ==">>" || currentArg.String() =="1>>"{
+			isRedirected =true
+			path = strings.TrimSpace(input[i+1:])
+			break
+		}
+
+		if (currentArg.String() ==">" &&(currentArg.String()+string(input[i+1]))!=">>")|| (currentArg.String() =="1>"&&(currentArg.String()+string(input[i+1]))!="1>") {
 			isRedirected =true
 			path = strings.TrimSpace(input[i+1:])
 			break
@@ -294,7 +300,7 @@ func main() {
                 defer outfile.Close() 
                 c.Stderr = outfile
 			} else {
-				c.Stderr = os.Stderr
+				c.Stderr = os.Stdout
 			}
 			_ = c.Run()
 			continue
