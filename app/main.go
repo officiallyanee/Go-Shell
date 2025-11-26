@@ -236,8 +236,9 @@ func main() {
                     file.WriteString(op + "\n")
                     file.Close() 
                 } else{
-				fmt.Fprintln(os.Stdout, op)
-			}}
+					fmt.Fprintln(os.Stdout, op)
+				}
+			}
 			if isErrRedirected{
 				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 				defer file.Close()  
@@ -297,8 +298,7 @@ func main() {
                     stdoutFile = outfile
                     c.Stdout = outfile
 				} else{
-					fmt.Print(os.Stderr)
-				}
+					fmt.Print(err)
 				}
 			} else {
 				c.Stdout = os.Stdout
