@@ -108,6 +108,10 @@ func main() {
 			} else{
 				fmt.Fprintln(os.Stdout, op)
 			}
+			if isErrRedirected{
+				file, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+				defer file.Close()  
+			} 
 			continue
 		}
 		if cmd == "pwd" {
