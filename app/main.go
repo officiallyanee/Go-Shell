@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func parseInput(input string) ([]string, bool, string) {
+func parseInput(input string) ([]string, bool,bool, string) {
     var args []string
     var currentArg strings.Builder
     
@@ -17,6 +17,7 @@ func parseInput(input string) ([]string, bool, string) {
 	afterBackSlash := false
     argStarted := false 
 	isRedirected :=false
+	isErrRedirected := false
 	path:=""
 
     for i, r := range input {
@@ -49,7 +50,13 @@ func parseInput(input string) ([]string, bool, string) {
 			afterBackSlash = true
 			continue
 		}
-		
+
+		if currentArg.String() =="2>" {
+			isErrRedirected =true
+			path = input[i+1:]
+			break
+		}
+
 		if currentArg.String() ==">" || currentArg.String() =="1>" {
 			isRedirected =true
 			path = input[i+1:]
@@ -73,7 +80,7 @@ func parseInput(input string) ([]string, bool, string) {
         args = append(args, currentArg.String())
     }
 
-    return args, isRedirected, path
+    return args, isRedirected, isErrRedirected, path
 }
 
 func main() {
@@ -81,7 +88,7 @@ func main() {
 		fmt.Fprint(os.Stdout, "$ ")
 		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
 		trimmedCommand := strings.TrimSpace(command)
-		arg, isRedirected, path:= parseInput(trimmedCommand)
+		arg, isRedirected ,isErrRedirected, path:= parseInput(trimmedCommand)
 		cmd := arg[0]
 		args := arg[1:]
 		commands := []string{"exit", "echo", "type","pwd"}
@@ -146,6 +153,7 @@ func main() {
 		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
+			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			if isRedirected {
 				outfile, err := os.Create(path)
@@ -154,10 +162,19 @@ func main() {
                     continue
                 }
                 defer outfile.Close() 
-                c.Stderr = outfile
                 c.Stdout = outfile
 			} else {
 				c.Stdout = os.Stdout
+			}
+			if isErrRedirected {
+				outfile, err := os.Create(path)
+                if err != nil {
+                    fmt.Println("Error opening file:", err)
+                    continue
+                }
+                defer outfile.Close() 
+                c.Stderr = outfile
+			} else {
 				c.Stderr = os.Stderr
 			}
 			_ = c.Run()
