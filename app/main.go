@@ -27,28 +27,22 @@ func InitTrie() *Trie {
     return &Trie{root: NewNode()}
 }
 
-// Helper to find the unique suffix
 func (t *Trie) FindCompletion(prefix string) string {
     node := t.root
-    
-    // 1. Traverse down to the end of the current prefix
+
     for _, char := range prefix {
         if _, exists := node.children[char]; !exists {
-            return "" // Prefix doesn't exist
+            return ""
         }
         node = node.children[char]
     }
 
-    // 2. Find the unique continuation
     var completion strings.Builder
     
-    // While there is exactly one child and we aren't at a completed word yet
-    // (You can adjust logic here depending on if you want to autocomplete past a valid word)
     for len(node.children) == 1 && !node.isEnd {
         var nextChar rune
         var nextNode *Node
         
-        // Get the only child
         for k, v := range node.children {
             nextChar = k
             nextNode = v
@@ -58,7 +52,6 @@ func (t *Trie) FindCompletion(prefix string) string {
         node = nextNode
     }
 
-    // If we reached a valid word end, add a trailing space (standard shell behavior)
     if node.isEnd {
         completion.WriteRune(' ')
     }
@@ -67,26 +60,25 @@ func (t *Trie) FindCompletion(prefix string) string {
 }
 
 func (t *Trie) Insert(word string) {
-    node := t.root // Start at the root
+    node := t.root 
     for _, char := range word {
         if _, exists := node.children[char]; !exists {
-            node.children[char] = NewNode() // Create a new node
+            node.children[char] = NewNode() 
         }
-        node = node.children[char] // Move to the child node
+        node = node.children[char] 
     }
-    node.isEnd = true // Mark the end of the word
+    node.isEnd = true 
 }
 
-// Search checks if a word exists in the Trie
 func (t *Trie) Search(word string) (bool, *Node) {
-    node := t.root // Start at the root
+    node := t.root 
     for _, char := range word { 
         if _, exists := node.children[char]; !exists { 
-            return false, node// Word not found
+            return false, node
         }
-        node = node.children[char] // Move to the child node
+        node = node.children[char]
     }
-    return node.isEnd, node // Return true if it's an end of a word
+    return node.isEnd, node 
 }
 
 func parseInput(input string) ([]string, bool,bool, string) {
@@ -165,7 +157,6 @@ func parseInput(input string) ([]string, bool,bool, string) {
 
 func main() {
 	for {
-
 		inputComplete := false
 		commands := []string{"exit", "echo", "type","pwd"}
 		autoCompleteTree :=InitTrie()
@@ -188,6 +179,7 @@ func main() {
                 if len(input) > 0 {
                     input = input[:len(input)-1]
                     fmt.Print("\b \b")
+					os.Stdout.Sync()
                 }
 
             case keys.Tab:
@@ -195,16 +187,19 @@ func main() {
                 if len(suffix) > 0 {
                     input += suffix
                     fmt.Print(suffix)
+					os.Stdout.Sync()
                 }
             case keys.Space:
                 input += " "
                 fmt.Print(" ")
+				os.Stdout.Sync()
 
             default:
                 if len(key.Runes) > 0 {
                     char := string(key.Runes[0])
                     input += char
                     fmt.Print(char)
+					os.Stdout.Sync()
                 }
             }
             return false, nil
