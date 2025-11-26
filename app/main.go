@@ -288,7 +288,7 @@ func main() {
 		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
-			c.Stderr = os.Stdout
+			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			var stdoutFile *os.File
             var stderrFile *os.File
@@ -297,14 +297,19 @@ func main() {
                 if err == nil {
                     stdoutFile = outfile
                     c.Stdout = outfile
+				} else{
+					fmt.Print(os.Stderr)
+				}
 				}
 			} else {
 				c.Stdout = os.Stdout
 			}
 			if isErrRedirected {
-				outfile, _ := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-                defer outfile.Close() 
-                c.Stderr = outfile
+				f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+                if err == nil {
+                    stderrFile = f
+                    c.Stderr = f
+                }
 			} else {
 				c.Stderr = os.Stdout
 			}
