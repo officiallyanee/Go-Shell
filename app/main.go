@@ -76,7 +76,7 @@ func parseInput(input string) ([]string, bool,bool, string) {
         argStarted = true
     }
 
-    if argStarted && !isRedirected{
+    if argStarted && !isRedirected && !isErrRedirected{
         args = append(args, currentArg.String())
     }
 
