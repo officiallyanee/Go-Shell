@@ -196,11 +196,10 @@ func main() {
 				os.Stdout.Sync()
 
             default:
-                if len(key.Runes) > 0 {
-                    char := string(key.Runes[0])
+               for _, r := range key.Runes {
+                    char := string(r)
                     input += char
                     fmt.Print(char)
-					os.Stdout.Sync()
                 }
             }
             return false, nil
