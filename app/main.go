@@ -178,6 +178,7 @@ func main() {
                 os.Exit(0) 
             
             case keys.Enter,keys.CtrlJ:
+				fmt.Println()
                 inputComplete = true 
                 return true, nil
 
