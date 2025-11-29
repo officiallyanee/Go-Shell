@@ -204,7 +204,7 @@ func main() {
             default:
                for i, r := range key.Runes {
                     char := string(r)
-					if (string(r + key.Runes[i+1])=="/r"){
+					if (i+1==len(string(key.Runes))&&string(r + key.Runes[i+1])=="/r"){
 						fmt.Println()
 						inputComplete = true 
 						return true, nil
