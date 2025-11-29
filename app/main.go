@@ -315,7 +315,7 @@ func main() {
                     c.Stderr = f
                 }
 			} else {
-				c.Stderr = os.Stdout
+				c.Stderr = os.Stderr
 			}
 		err = c.Run()
 		
