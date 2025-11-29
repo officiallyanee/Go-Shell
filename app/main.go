@@ -178,7 +178,6 @@ func main() {
                 os.Exit(0) 
             
             case keys.Enter,keys.CtrlJ:
-                fmt.Println() 
                 inputComplete = true 
                 return true, nil
 
@@ -312,7 +311,8 @@ func main() {
 			} else {
 				c.Stderr = os.Stdout
 			}
-			_ = c.Run()
+		err = c.Run()
+		
 			if stdoutFile != nil {
                 stdoutFile.Close()
             }
