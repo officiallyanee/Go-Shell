@@ -202,8 +202,13 @@ func main() {
 				os.Stdout.Sync()
 
             default:
-               for _, r := range key.Runes {
+               for i, r := range key.Runes {
                     char := string(r)
+					if (string(r + key.Runes[i+1])=="/r"){
+						fmt.Println()
+						inputComplete = true 
+						return true, nil
+					}
                     input += char
                     fmt.Print(char)
                 } 
@@ -317,7 +322,7 @@ func main() {
 			} else {
 				c.Stderr = os.Stderr
 			}
-		err = c.Run()
+			err = c.Run()
 		
 			if stdoutFile != nil {
                 stdoutFile.Close()
