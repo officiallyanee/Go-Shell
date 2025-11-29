@@ -207,7 +207,7 @@ func main() {
                     input += char
                     fmt.Print(char)
                 } 
-				if keys.Space!= keys.RuneKey {
+				if keys.Space!= keys.RuneKey && key.Runes==nil {
 					fmt.Println()
 					inputComplete = true 
 					return true, nil
