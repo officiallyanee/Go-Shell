@@ -292,12 +292,12 @@ func main() {
 				}
 			}
 			if len(input) > 5 && !found {
-				path, err := exec.LookPath(input[5:len(input)-1])
+				path, err := exec.LookPath(args[0])
 				if err != nil {
-					fmt.Println(input[5:len(input)-1] + ": not found")
+					fmt.Println(args[0] + ": not found")
 					continue
 				}
-				fmt.Println(input[5:len(input)-1]+" is "+ path)
+				fmt.Println(args[0]+" is "+ path)
 			}
 			continue
 		} 
