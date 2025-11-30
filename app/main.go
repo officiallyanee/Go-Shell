@@ -250,6 +250,8 @@ func main() {
                 } else{
 					fmt.Fprintln(os.Stdout, op)
 				}
+			} else{
+				fmt.Fprintln(os.Stdout, op)
 			}
 			if isErrRedirected{
 				file, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
