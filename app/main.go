@@ -301,6 +301,7 @@ func main() {
 		} 
 		_, err = exec.LookPath(cmd)
 		if err == nil{
+			fmt.Println("reached here")
 			c := exec.Command(cmd,args...)
 			c.Stdin = os.Stdin
 			var stdoutFile *os.File
