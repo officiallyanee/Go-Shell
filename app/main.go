@@ -178,6 +178,8 @@ func main() {
                 os.Exit(0) 
             
             case keys.Enter,keys.CtrlJ:
+
+				fmt.Println("reached ere")
 				fmt.Println()
                 inputComplete = true 
                 return true, nil
@@ -215,7 +217,6 @@ func main() {
                 } 
 				if key.Runes==nil {
 		
-					fmt.Println("reached ere")
 					fmt.Println()
 					inputComplete = true 
 					os.Stdout.Sync()
