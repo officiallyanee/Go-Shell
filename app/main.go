@@ -196,7 +196,11 @@ func main() {
                     input += suffix
                     fmt.Print(suffix)
 					os.Stdout.Sync()
-                }
+                } else{
+					input+="\x07"
+					fmt.Print(suffix)
+					os.Stdout.Sync()
+				}
             case keys.Space:
                 input += " "
                 fmt.Print(" ")
