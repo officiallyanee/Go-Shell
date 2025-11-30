@@ -213,8 +213,9 @@ func main() {
                     fmt.Print(char)
 					os.Stdout.Sync()
                 } 
-				if keys.Space!= keys.RuneKey && key.Runes==nil {
-					fmt.Println("reached here")
+				if key.Runes==nil {
+		
+					fmt.Println("reached ere")
 					fmt.Println()
 					inputComplete = true 
 					os.Stdout.Sync()
