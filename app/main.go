@@ -284,8 +284,8 @@ func main() {
 		}
 		if len(input) > 4 && cmd == "type" {
 			found := false
-			for _, cmd := range commands {
-				if len(input) > 5 && input[5:len(input)-1] == cmd {
+			for _, command:= range commands {
+				if len(input) > 5 && args[0] == command{
 					fmt.Fprintln(os.Stdout, cmd+" is a shell builtin")
 					found = true
 					break
