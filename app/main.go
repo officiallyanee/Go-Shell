@@ -173,6 +173,7 @@ func main() {
 		fmt.Fprint(os.Stdout, "$ ")
 		var input string
         err := keyboard.Listen(func(key keys.Key) (stop bool, err error) {
+
             switch key.Code {
             case keys.CtrlC, keys.CtrlD:
                 os.Exit(0) 
@@ -208,6 +209,11 @@ func main() {
 					return true, nil
 				}
                 for _, r := range key.Runes {
+					if r == '\n' || r == '\r' {
+						fmt.Println()
+						inputComplete = true
+						return true, nil
+					}
                     char := string(r)
                     input += char
                     fmt.Print(char)
@@ -331,6 +337,7 @@ func main() {
             }
 			continue
 		}
-		fmt.Fprintln(os.Stderr, cmd+": command not found")
+		fmt.Fprintln(os.Stdout, cmd+": command not found")
+
 	}
 }
