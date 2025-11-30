@@ -309,6 +309,8 @@ func main() {
                 if err == nil {
                     stdoutFile = outfile
                     c.Stdout = outfile
+				} else{
+					c.Stdout=os.Stdout
 				}
 			} else {
 				c.Stdout = os.Stdout 
@@ -318,11 +320,13 @@ func main() {
                 if err == nil {
                     stderrFile = f
                     c.Stderr = f
-                }
+                } else {
+					c.Stderr=os.Stderr
+				}
 			} else {
 				c.Stderr = os.Stderr
 			}
-			err = c.Run()
+			_= c.Run()
 		
 			if stdoutFile != nil {
                 stdoutFile.Close()
