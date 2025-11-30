@@ -214,6 +214,7 @@ func main() {
 					os.Stdout.Sync()
                 } 
 				if keys.Space!= keys.RuneKey && key.Runes==nil {
+					fmt.Println("reached here")
 					fmt.Println()
 					inputComplete = true 
 					os.Stdout.Sync()
@@ -222,7 +223,6 @@ func main() {
             }
             return false, nil
         })
-		fmt.Println("reached here")
 		if err != nil {
             os.Exit(0) 
         }
