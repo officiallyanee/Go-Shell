@@ -178,8 +178,6 @@ func main() {
                 os.Exit(0) 
             
             case keys.Enter,keys.CtrlJ:
-
-				fmt.Println("reached ere")
 				fmt.Println()
                 inputComplete = true 
                 return true, nil
@@ -206,7 +204,7 @@ func main() {
             default:
                for i, r := range key.Runes {
                     char := string(r)
-					if (i+1!=len(string(key.Runes))&&string(r + key.Runes[i+1])=="\r"){
+					if (i+1!=len(string(key.Runes))&&string(r + key.Runes[i+1])=="j"){
 						fmt.Println()
 						inputComplete = true 
 						return true, nil
