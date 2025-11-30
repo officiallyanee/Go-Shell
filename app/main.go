@@ -222,6 +222,7 @@ func main() {
             }
             return false, nil
         })
+		fmt.Println("reached here")
 		if err != nil {
             os.Exit(0) 
         }
@@ -300,7 +301,6 @@ func main() {
 			continue
 		} 
 		_, err = exec.LookPath(cmd)
-		fmt.Println("reached here")
 		if err == nil{
 			c := exec.Command(cmd,args...)
 			c.Stdin = os.Stdin
