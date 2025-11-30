@@ -300,7 +300,6 @@ func main() {
 		_, err = exec.LookPath(cmd)
 		if err == nil{
 			c := exec.Command(cmd,args...)
-			c.Stderr = os.Stderr
 			c.Stdin = os.Stdin
 			var stdoutFile *os.File
             var stderrFile *os.File
