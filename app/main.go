@@ -202,23 +202,17 @@ func main() {
 				os.Stdout.Sync()
 
             default:
-               for i, r := range key.Runes {
+				if len(key.Runes) == 1 && (key.Runes[0] == '\n' || key.Runes[0] == '\r') {
+					fmt.Println()
+					inputComplete = true
+					return true, nil
+				}
+                for _, r := range key.Runes {
                     char := string(r)
-					if (i+1!=len(string(key.Runes))&&string(r + key.Runes[i+1])=="\r"){
-						fmt.Println()
-						inputComplete = true 
-						return true, nil
-					}
                     input += char
                     fmt.Print(char)
 					os.Stdout.Sync()
                 } 
-				if key.Runes==nil {
-					
-					inputComplete = true 
-					os.Stdout.Sync()
-					return true, nil
-				}
             }
             return false, nil
         })
@@ -337,6 +331,6 @@ func main() {
             }
 			continue
 		}
-		fmt.Println(input + ": input not found")
+		fmt.Fprintln(os.Stderr, cmd+": command not found")
 	}
 }
