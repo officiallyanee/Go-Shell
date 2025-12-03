@@ -5,7 +5,6 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-	"path/filepath"
 
 	"atomicgo.dev/keyboard"
 	"atomicgo.dev/keyboard/keys"
@@ -29,8 +28,6 @@ func findExecutables()([]string) {
 				continue
 			}
 
-			fullpath := filepath.Join(dir, entry.Name())
-
 			info, err := entry.Info()
 			if err != nil {
 				continue
@@ -39,7 +36,8 @@ func findExecutables()([]string) {
 			mode := info.Mode()
 
 			if mode&0111 != 0 { 
-				executables = append(executables, fullpath)
+				executables = append(executables, entry.Name())
+
 			}
 		}
 	}
