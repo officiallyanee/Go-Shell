@@ -5,10 +5,47 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"path/filepath"
 
 	"atomicgo.dev/keyboard"
 	"atomicgo.dev/keyboard/keys"
 )
+
+
+func findExecutables()([]string) {
+	pathEnv := os.Getenv("PATH")
+	dirs := strings.Split(pathEnv, string(os.PathListSeparator))
+
+	executables := []string{}
+
+	for _, dir := range dirs {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue 
+		}
+
+		for _, entry := range entries {
+			if entry.IsDir() {
+				continue
+			}
+
+			fullpath := filepath.Join(dir, entry.Name())
+
+			info, err := entry.Info()
+			if err != nil {
+				continue
+			}
+
+			mode := info.Mode()
+
+			if mode&0111 != 0 { 
+				executables = append(executables, fullpath)
+			}
+		}
+	}
+
+	return  executables;
+}
 
 type Node struct {
     children map[rune]*Node 
@@ -165,8 +202,12 @@ func parseInput(input string) ([]string, bool,bool, string) {
 func main() {
 	commands := []string{"exit", "echo", "type","pwd"}
 	autoCompleteTree :=InitTrie()
+	executables:= findExecutables()
 	for _, cmd := range commands {
 		autoCompleteTree.Insert(cmd)
+	} 
+	for _, exec := range executables{
+		autoCompleteTree.Insert(exec)
 	}
 	for {
 		inputComplete := false
