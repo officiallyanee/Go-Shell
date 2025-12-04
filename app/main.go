@@ -95,6 +95,9 @@ func (t *Trie) FindCompletion(prefix string) ([]string) {
     }
 
     dfs(node, []rune{})
+
+	sort.Strings(results)
+	
     return results
 }
 
