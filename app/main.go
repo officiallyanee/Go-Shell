@@ -62,36 +62,31 @@ func InitTrie() *Trie {
     return &Trie{root: NewNode()}
 }
 
-func (t *Trie) FindCompletion(prefix string) string {
+func (t *Trie) FindCompletion(prefix string) ([]string) {
     node := t.root
 
     for _, char := range prefix {
         if _, exists := node.children[char]; !exists {
-            return ""
+            return []string {}
         }
         node = node.children[char]
     }
 
-    var completion strings.Builder
-    
-    for len(node.children) == 1 && !node.isEnd {
-        var nextChar rune
-        var nextNode *Node
-        
-        for k, v := range node.children {
-            nextChar = k
-            nextNode = v
+     var results []string
+    var dfs func(n *Node, suffix []rune)
+
+    dfs = func(n *Node, suffix []rune) {
+        if n.isEnd {
+            results = append(results, prefix+string(suffix))
         }
-        
-        completion.WriteRune(nextChar)
-        node = nextNode
+
+        for ch, child := range n.children {
+            dfs(child, append(suffix, ch))
+        }
     }
 
-    if node.isEnd {
-        completion.WriteRune(' ')
-    }
-
-    return completion.String()
+    dfs(node, []rune{})
+    return results
 }
 
 func (t *Trie) Insert(word string) {
@@ -201,6 +196,7 @@ func main() {
 	commands := []string{"exit", "echo", "type","pwd"}
 	autoCompleteTree :=InitTrie()
 	executables:= findExecutables()
+	var lastKey string
 	for _, cmd := range commands {
 		autoCompleteTree.Insert(cmd)
 	} 
@@ -231,11 +227,17 @@ func main() {
 
             case keys.Tab:
                 suffix := autoCompleteTree.FindCompletion(input)
-                if len(suffix) > 0 {
-                    input += suffix
+                if len(suffix) == 1 {
+                    input += suffix[0]
                     fmt.Print(suffix)
 					os.Stdout.Sync()
-                } else{
+                } else if( lastKey==keys.Tab.String() && len(suffix)>1){
+					completions := strings.Join(suffix, " ")
+					fmt.Println()
+					fmt.Println(completions)
+					fmt.Print("$ "+input)
+					os.Stdout.Sync()
+				}else {
 					fmt.Print("\x07")
 					os.Stdout.Sync()
 				}
@@ -262,6 +264,7 @@ func main() {
 					os.Stdout.Sync()
                 } 
             }
+			lastKey=key.Code.String()
             return false, nil
         })
 		if err != nil {
