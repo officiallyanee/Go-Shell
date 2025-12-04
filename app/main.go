@@ -240,8 +240,8 @@ func main() {
             case keys.Tab:
                 suffix := autoCompleteTree.FindCompletion(input)
                 if len(suffix) == 1 {
-                    extra := suffix[0][len(input):]  // e.g. "_exe_2443"
-					input = extra + " "
+                    extra := suffix[0][len(input):]  
+					input = suffix[0]+" " 
 					fmt.Print(extra + " ")   
                 } else if( lastKey==keys.Tab.String() && len(suffix)>1){
 					completions := strings.Join(suffix, "  ")
