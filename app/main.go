@@ -241,7 +241,7 @@ func main() {
                 suffix := autoCompleteTree.FindCompletion(input)
                 if len(suffix) == 1 {
                     input += suffix[0]
-                    fmt.Print(suffix)
+                    fmt.Print(suffix[0])
 					os.Stdout.Sync()
                 } else if( lastKey==keys.Tab.String() && len(suffix)>1){
 					completions := strings.Join(suffix, "  ")
