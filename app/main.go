@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"sort"
 
 	"atomicgo.dev/keyboard"
 	"atomicgo.dev/keyboard/keys"
@@ -79,6 +80,14 @@ func (t *Trie) FindCompletion(prefix string) ([]string) {
         if n.isEnd {
             results = append(results, prefix+string(suffix))
         }
+
+		 keys := make([]rune, 0, len(n.children))
+        for k := range n.children {
+            keys = append(keys, k)
+        }
+        sort.Slice(keys, func(i, j int) bool {
+            return keys[i] < keys[j]
+        })
 
         for ch, child := range n.children {
             dfs(child, append(suffix, ch))
