@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"strings"
 	"sort"
+	"strings"
 
 	"atomicgo.dev/keyboard"
 	"atomicgo.dev/keyboard/keys"
@@ -96,7 +96,14 @@ func (t *Trie) FindCompletion(prefix string) ([]string) {
 
     dfs(node, []rune{})
 
-	sort.Strings(results)
+	sort.Slice(results, func(i, j int) bool {
+		if results[i] != results[j] {
+			return results[i] < results[j]
+		}
+
+		return len(results[i]) < len(results[j])
+	})
+
 
     return results
 }
@@ -209,6 +216,7 @@ func main() {
 	autoCompleteTree :=InitTrie()
 	executables:= findExecutables()
 	var lastKey string
+	isCommonPrefix := false
 	for _, cmd := range commands {
 		autoCompleteTree.Insert(cmd)
 	} 
@@ -242,13 +250,30 @@ func main() {
                 if len(suffix) == 1 {
                     extra := suffix[0][len(input):]  
 					input = suffix[0]+" " 
-					fmt.Print(extra + " ")   
-                } else if( lastKey==keys.Tab.String() && len(suffix)>1){
+					fmt.Print(extra + " ") 
+					isCommonPrefix=false  
+                }  else if( lastKey==keys.Tab.String() && len(suffix)>1 && !isCommonPrefix){
 					completions := strings.Join(suffix, "  ")
 					fmt.Println()
 					fmt.Println(completions)
 					fmt.Print("$ "+input)
 					os.Stdout.Sync()
+				}else if( len(suffix)>1 ) {
+					smallestSuffix:=suffix[0]
+					fmt.Print("\x07")
+					for _, r := range suffix{
+						if strings.HasPrefix(r, smallestSuffix) {
+							isCommonPrefix=true
+						} else {
+							isCommonPrefix=false
+							break
+						}
+					}
+					if(isCommonPrefix){
+						extra := suffix[0][len(input):]  
+						input = suffix[0]
+						fmt.Print(extra ) 
+					}
 				}else {
 					fmt.Print("\x07")
 					os.Stdout.Sync()
