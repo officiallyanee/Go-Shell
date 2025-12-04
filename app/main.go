@@ -130,12 +130,13 @@ func (t *Trie) Search(word string) (bool, *Node) {
     return node.isEnd, node 
 }
 
-func parseInput(input string) ([]string, bool,bool, string) {
+func parseInput(input string) ([]string, bool,bool, bool, string) {
     var args []string
     var currentArg strings.Builder
     inSingleQuotes := false
 	inDoubleQuotes := false
 	afterBackSlash := false
+	isSinglePiped :=false
     argStarted := false 
 	isRedirected :=false
 	isErrRedirected := false
@@ -178,6 +179,12 @@ func parseInput(input string) ([]string, bool,bool, string) {
 			break
 		}
 
+		if currentArg.String()=="|"{
+			isSinglePiped=true
+			path = strings.TrimSpace(input[i+1:])
+			break
+		}
+
 		if currentArg.String() ==">>" || currentArg.String() =="1>>"{
 			isRedirected =true
 			path = strings.TrimSpace(input[i+1:])
@@ -203,11 +210,11 @@ func parseInput(input string) ([]string, bool,bool, string) {
         argStarted = true
     }
 
-    if argStarted && !isRedirected && !isErrRedirected{
+    if argStarted && !isRedirected && !isErrRedirected &&!isSinglePiped{
         args = append(args, currentArg.String())
     }
 
-    return args, isRedirected, isErrRedirected, path
+    return args, isRedirected, isErrRedirected, isSinglePiped,path
 }
 
 
@@ -313,7 +320,7 @@ func main() {
         }
 		trimmedCommand := strings.TrimSpace(input)
 		if trimmedCommand == "" { continue }
-		arg, isRedirected ,isErrRedirected, path:= parseInput(trimmedCommand)
+		arg, isRedirected ,isErrRedirected, isSinglePiped,path:= parseInput(trimmedCommand)
 		if len(arg) == 0 { continue }
 		cmd := arg[0]
 		args := arg[1:]
@@ -324,6 +331,18 @@ func main() {
 		}
 		if len(input) > 4 && cmd == "echo" {
 			op := strings.Join(args, " ")
+			if isSinglePiped{
+				c1:= exec.Command("echo",args...)
+				pipe,_:=c1.StdoutPipe()
+				arg2, _,_, _,_:= parseInput(path)
+				c2 := exec.Command(arg2[0],arg2[1:]...)
+				c2.Stdin =pipe
+				c1.Start()
+				c2.Start()
+				c1.Wait()
+				c2.Wait()
+				continue
+			}
 			if isRedirected{
 				file, err:= os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 				if err == nil {
@@ -389,6 +408,18 @@ func main() {
 			c.Stdin = os.Stdin
 			var stdoutFile *os.File
             var stderrFile *os.File
+			if isSinglePiped{
+				c1:= exec.Command(cmd,args...)
+				pipe,_:=c1.StdoutPipe()
+				arg2, _,_, _,_:= parseInput(path)
+				c2 := exec.Command(arg2[0],arg2[1:]...)
+				c2.Stdin =pipe
+				c2.Stdout=os.Stdout
+				c1.Start()
+				c2.Start()
+				c1.Wait()
+				c2.Wait()
+			}else{
 			if isRedirected {
 				outfile, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
                 if err == nil {
@@ -419,6 +450,7 @@ func main() {
             if stderrFile != nil {
                 stderrFile.Close()
             }
+		}
 			continue
 		}
 		fmt.Fprintln(os.Stdout, cmd+": command not found")
