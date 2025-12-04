@@ -97,7 +97,7 @@ func (t *Trie) FindCompletion(prefix string) ([]string) {
     dfs(node, []rune{})
 
 	sort.Strings(results)
-	
+
     return results
 }
 
@@ -244,7 +244,7 @@ func main() {
                     fmt.Print(suffix)
 					os.Stdout.Sync()
                 } else if( lastKey==keys.Tab.String() && len(suffix)>1){
-					completions := strings.Join(suffix, " ")
+					completions := strings.Join(suffix, "  ")
 					fmt.Println()
 					fmt.Println(completions)
 					fmt.Print("$ "+input)
